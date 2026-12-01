@@ -1,25 +1,30 @@
+
 import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.Queue;
 
 public class Main {
     public static void main(String[] args) {
+
+        // Create a graph with 5 vertices
         Graph graph = new Graph(5);
 
+        // Add edges to the graph
         graph.add_edges(0, 1);
         graph.add_edges(0, 2);
         graph.add_edges(1, 3);
         graph.add_edges(2, 3);
         graph.add_edges(2, 4);
 
-        graph.BFS(0);
+        // Perform Depth First Search
+        graph.DFS(0);
     }
 }
 
 class Graph {
+
     private final int vertices_no;
     private final ArrayList<ArrayList<Integer>> adj_list;
 
+    // Constructor for the graph
     public Graph(int vertices_no) {
         this.vertices_no = vertices_no;
         this.adj_list = new ArrayList<>();
@@ -29,27 +34,33 @@ class Graph {
         }
     }
 
+    // Add an undirected edge
     public void add_edges(int from, int to) {
         adj_list.get(from).add(to);
         adj_list.get(to).add(from);
     }
 
-    public void BFS(int start_node) {
+    // Start the Depth First Search
+    public void DFS(int start_node) {
         boolean[] visited = new boolean[vertices_no];
-        Queue<Integer> queue = new LinkedList<>();
 
-        visited[start_node] = true;
-        queue.add(start_node);
+        System.out.println("Depth First Search:");
 
-        while (!queue.isEmpty()) {
-            int vertex = queue.remove();
-            System.out.println("Visiting: " + vertex + "-->");
+        DFS_recursive(start_node, visited);
+    }
 
-            for (int neighbour : adj_list.get(vertex)) {
-                if (!visited[neighbour]) {
-                    visited[neighbour] = true;
-                    queue.add(neighbour);
-                }
+    // Recursive method for visiting vertices
+    private void DFS_recursive(int vertex, boolean[] visited) {
+
+        // Mark the current vertex as visited
+        visited[vertex] = true;
+
+        System.out.println("Visiting: " + vertex + "-->");
+
+        // Visit each unvisited neighboring vertex
+        for (int neighbour : adj_list.get(vertex)) {
+            if (!visited[neighbour]) {
+                DFS_recursive(neighbour, visited);
             }
         }
     }
